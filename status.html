@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Receita Federal – Dados Encontrados</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #e8eaf0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .card {
+      background: #fff;
+      width: 100%;
+      max-width: 430px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.13);
+    }
+
+    /* ── HEADER ── */
+    .rf-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px 12px;
+      background: #fff;
+      border-bottom: 2px solid #003399;
+    }
+
+    .rf-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+
+    .rf-logo-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: #003399;
+      line-height: 1.2;
+    }
+
+    .rf-logo-sub {
+      font-size: 10px;
+      font-weight: 400;
+      color: #888;
+    }
+
+    /* ── TÍTULO ── */
+    .rf-title {
+      text-align: center;
+      font-size: 19px;
+      font-weight: 700;
+      color: #1a56db;
+      padding: 16px 20px 6px;
+      letter-spacing: -0.2px;
+    }
+
+    /* ── BLOCO TITULAR ── */
+    .titular-block {
+      padding: 10px 20px 14px;
+      border-bottom: 1px solid #ebebeb;
+      background: #fafbff;
+    }
+
+    .titular-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+    }
+
+    .titular-nome {
+      font-size: 17px;
+      font-weight: 600;
+      color: #111;
+      margin-bottom: 3px;
+    }
+
+    .titular-cidade {
+      font-size: 12.5px;
+      color: #777;
+    }
+
+    /* ── FAIXA MULTA ── */
+    .multa-bar {
+      background: #cc0000;
+      color: #fff;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 20px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── AVISO ── */
+    .aviso-block {
+      padding: 14px 20px 14px;
+      text-align: center;
+      border-bottom: 1px solid #ebebeb;
+      background: #fffaf9;
+    }
+
+    .aviso-text {
+      font-size: 13px;
+      line-height: 1.65;
+      color: #444;
+      font-weight: 400;
+    }
+
+    .aviso-text .label { color: #cc0000; font-weight: 600; }
+
+    .aviso-sub {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #333;
+      background: #fff5f5;
+      border: 1px solid #f5c6c6;
+      border-radius: 6px;
+      padding: 8px 14px;
+      display: inline-block;
+      line-height: 1.8;
+      font-weight: 400;
+    }
+
+    .aviso-sub .red { color: #cc0000; font-weight: 600; }
+
+    /* ── TAXAS ── */
+    .taxas-block {
+      padding: 4px 20px 0;
+      border-bottom: 1px solid #ebebeb;
+    }
+
+    .taxa-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      font-size: 13.5px;
+      color: #333;
+      border-bottom: 1px solid #f0f0f0;
+      font-weight: 400;
+    }
+
+    .taxa-row:last-child { border-bottom: none; }
+    .taxa-nome { color: #444; }
+    .taxa-valor { font-weight: 500; color: #222; }
+
+    /* ── TOTAL ── */
+    .total-row {
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: 6px;
+      padding: 13px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #444;
+      border-bottom: 1px solid #ebebeb;
+      background: #fafbff;
+    }
+
+    .total-row .total-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: #cc0000;
+    }
+
+    /* ── BOTÃO ── */
+    .btn-regularizar {
+      display: block;
+      width: calc(100% - 40px);
+      margin: 18px 20px 12px;
+      padding: 14px;
+      background: #22a045;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: 'Inter', Arial, sans-serif;
+      cursor: pointer;
+      text-align: center;
+      letter-spacing: 0.2px;
+      box-shadow: 0 3px 12px rgba(34,160,69,0.3);
+      transition: transform 0.15s, box-shadow 0.15s, background 0.18s;
+    }
+
+    .btn-regularizar:hover {
+      background: linear-gradient(135deg, #178038, #1e9e46, #178038);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(34,160,69,0.45);
+    }
+
+    .btn-regularizar:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(34,160,69,0.3);
+    }
+
+    /* ── COUNTDOWN ── */
+    .countdown-block {
+      text-align: center;
+      padding: 0 20px 10px;
+      font-size: 13px;
+      font-weight: 400;
+      color: #666;
+    }
+
+    #timer {
+      font-weight: 700;
+      color: #cc0000;
+      font-size: 14px;
+    }
+
+    /* ── AVISO FINAL ── */
+    .aviso-final {
+      text-align: center;
+      padding: 10px 20px 20px;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: #666;
+      line-height: 1.6;
+      border-top: 1px solid #ebebeb;
+    }
+
+    .aviso-final strong { color: #222; font-weight: 600; }
+
+    /* shimmer */
+    .shimmer {
+      display: inline-block;
+      width: 140px;
+      height: 16px;
+      border-radius: 4px;
+      background: linear-gradient(90deg,#e0e0e0 25%,#f5f5f5 50%,#e0e0e0 75%);
+      background-size: 200% 100%;
+      animation: sh 1.2s infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes sh {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 0; align-items: flex-start; background: #fff; }
+      .card { border-radius: 0; box-shadow: none; min-height: 100vh; }
+      .rf-header { padding: 12px 16px; }
+      .rf-title { font-size: 17px; padding: 12px 16px 4px; }
+      .titular-block { padding: 8px 16px 12px; }
+      .titular-nome { font-size: 16px; }
+      .multa-bar { font-size: 12px; padding: 10px 16px; }
+      .aviso-block { padding: 12px 16px; }
+      .aviso-text { font-size: 12.5px; }
+      .aviso-sub { font-size: 12.5px; padding: 7px 10px; }
+      .taxas-block { padding: 2px 16px 0; }
+      .taxa-row { font-size: 13px; padding: 10px 0; }
+      .total-row { padding: 11px 16px; font-size: 13.5px; }
+      .total-row .total-val { font-size: 18px; }
+      .btn-regularizar { width: calc(100% - 32px); margin: 14px 16px 10px; font-size: 15px; padding: 14px; }
+      .countdown-block { font-size: 12.5px; }
+      .aviso-final { font-size: 12px; padding: 8px 16px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- HEADER -->
+  <div class="rf-header">
+    <div class="rf-logo">
+      <img src="rf-logo.png" alt="Receita Federal" style="width:44px;height:44px;object-fit:contain;"/>
+      <div>
+        <div class="rf-logo-text">Receita Federal</div>
+        <div class="rf-logo-sub">Ministério da Fazenda</div>
+      </div>
+    </div>
+    <img src="receitacolorido.jpg" alt="Receita Federal" style="width:54px;height:54px;object-fit:contain;"/>
+  </div>
+
+  <!-- TÍTULO -->
+  <div class="rf-title">✅ Dados Encontrados</div>
+
+  <!-- TITULAR -->
+  <div class="titular-block">
+    <div class="titular-label">Titular</div>
+    <div class="titular-nome" id="nomeDisplay"><span class="shimmer"></span></div>
+    <div class="titular-cidade" id="cidadeDisplay"></div>
+  </div>
+
+  <!-- FAIXA MULTA -->
+  <div class="multa-bar">⚠️ &nbsp;SUJEITO A MULTA DE R$ 1.872,91</div>
+
+  <!-- AVISO -->
+  <div class="aviso-block">
+    <p class="aviso-text">
+      <span class="label">Atenção:</span> Caso o pagamento do tributo não seja realizado para o despacho do seu pedido, uma multa será registrada no SPC/Serasa.
+    </p>
+    <div class="aviso-sub">
+      Titular: <span class="red" id="nomeDisplay2">—</span><br>
+      CPF: <span class="red" id="cpfDisplay">—</span>
+    </div>
+  </div>
+
+  <!-- TAXAS -->
+  <div class="taxas-block">
+    <div class="taxa-row">
+      <span class="taxa-nome">Processamento Eletrônico</span>
+      <span class="taxa-valor">R$ 13,73</span>
+    </div>
+    <div class="taxa-row">
+      <span class="taxa-nome">ICMS</span>
+      <span class="taxa-valor">R$ 19,51</span>
+    </div>
+    <div class="taxa-row">
+      <span class="taxa-nome">Contribuição Federal</span>
+      <span class="taxa-valor">R$ 24,11</span>
+    </div>
+  </div>
+
+  <!-- TOTAL -->
+  <div class="total-row">
+    <span>Total:</span>
+    <span class="total-val">R$ 57,35</span>
+  </div>
+
+  <!-- BOTÃO -->
+  <button class="btn-regularizar" onclick="regularizar()">Regularizar tarifa</button>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown-block">
+    Tempo Restante: <span id="timer">574</span> segundos
+  </div>
+
+  <!-- AVISO FINAL -->
+  <div class="aviso-final">
+    Não regularizar resultará em negativação, e <strong>confisco do dinheiro em conta bancária.</strong>
+  </div>
+
+</div>
+
+<script>
+  const _params = new URLSearchParams(window.location.search);
+  const cpf = _params.get('cpf')
+    ? _params.get('cpf').replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4')
+    : sessionStorage.getItem('fl_cpf');
+  const nomeViaUrl = _params.get('nome') ? decodeURIComponent(_params.get('nome')) : '';
+
+  const nomeEl  = document.getElementById('nomeDisplay');
+  const nomeEl2 = document.getElementById('nomeDisplay2');
+  const cpfEl   = document.getElementById('cpfDisplay');
+  const cidadeEl= document.getElementById('cidadeDisplay');
+
+  if (cpf) cpfEl.textContent = cpf;
+
+  // se nome já veio pela URL (consultado na tela anterior), exibe direto
+  if (nomeViaUrl) {
+    nomeEl.textContent  = nomeViaUrl;
+    nomeEl2.textContent = nomeViaUrl;
+    cidadeEl.textContent = '';
+    sessionStorage.setItem('fl_nome', nomeViaUrl);
+  } else {
+    // fallback: consulta aqui mesmo
+    consultarCPF();
+  }
+
+  async function consultarCPF() {
+    if (!cpf) { nomeEl.textContent = '—'; nomeEl2.textContent = '—'; return; }
+
+    const cpfNumeros = cpf.replace(/\D/g, '');
+    try {
+      const res  = await fetch(`/api/cpf?cpf=${cpfNumeros}`);
+      const data = await res.json();
+      const nome = extrairNome(data);
+      const fmt  = nome ? toTitleCase(nome) : '—';
+      nomeEl.textContent  = fmt;
+      nomeEl2.textContent = fmt;
+      cidadeEl.textContent = '';
+      sessionStorage.setItem('fl_nome', fmt);
+    } catch (e) {
+      nomeEl.textContent  = '—';
+      nomeEl2.textContent = '—';
+    }
+  }
+
+  function extrairNome(data) {
+    if (data.dadosPessoais && data.dadosPessoais.nome) return data.dadosPessoais.nome;
+    return null;
+  }
+
+  function toTitleCase(str) {
+    const minors = ['de','da','do','das','dos','e','a','o'];
+    return str.toLowerCase().split(' ').map((w, i) =>
+      i === 0 || !minors.includes(w) ? w.charAt(0).toUpperCase() + w.slice(1) : w
+    ).join(' ');
+  }
+
+  let total = 574;
+  const timerEl = document.getElementById('timer');
+  setInterval(() => {
+    if (total <= 0) { timerEl.textContent = '0'; return; }
+    timerEl.textContent = --total;
+  }, 1000);
+
+  function regularizar() {
+    const cpfNum = cpf ? cpf.replace(/\D/g, '') : '';
+    const nomeAtual = nomeEl.textContent || '';
+    window.location.href = `checkout.html?cpf=${cpfNum}&nome=${encodeURIComponent(nomeAtual)}`;
+  }
+</script>
+</body>
+</html>
